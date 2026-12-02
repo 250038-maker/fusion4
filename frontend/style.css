@@ -1,99 +1,277 @@
+/* ============================================
+   Ijara Kvartiralar — Toshkent
+   Zamonaviy CSS (2026): @layer, nesting, oklch,
+   light-dark(), nesting, :has()
+   ============================================ */
 
-main {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 20px;
+@layer reset, tokens, base, components;
+
+/* ---------- Reset ---------- */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  img { display: block; max-width: 100%; }
+  ul { padding: 0; list-style: none; }
+  button { font: inherit; cursor: pointer; }
 }
 
+/* ---------- Tokenlar ---------- */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
 
-article {
-    width: 320px;
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    /* Registon plitkasi ko'ki — Toshkent va O'zbekiston me'morchiligidan */
+    --tile:      oklch(52% 0.13 235);
+    --tile-deep: oklch(32% 0.09 240);
+    --tile-soft: light-dark(oklch(95% 0.03 230), oklch(26% 0.04 240));
+
+    /* Faqat narx uchun iliq urg'u */
+    --price:     light-dark(oklch(55% 0.17 45), oklch(78% 0.15 60));
+
+    --bg:        light-dark(oklch(98% 0.005 230), oklch(18% 0.02 245));
+    --surface:   light-dark(#fff, oklch(23% 0.025 245));
+    --text:      light-dark(oklch(22% 0.03 245), oklch(94% 0.01 230));
+    --muted:     light-dark(oklch(48% 0.03 245), oklch(72% 0.02 235));
+    --line:      light-dark(oklch(90% 0.01 235), oklch(33% 0.03 245));
+
+    --radius-card: 1.25rem;
+    --radius-pill: 999px;
+
+    --fs-body: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+    --fs-h1:   clamp(2rem, 1.3rem + 3.5vw, 3.75rem);
+    --fs-price: clamp(1.6rem, 1.4rem + 1vw, 2rem);
+
+    --gap: clamp(1rem, 2.5vw, 1.75rem);
+    --page-pad: clamp(1rem, 4vw, 2.5rem);
+  }
+}
+
+/* ---------- Asosiy ---------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100dvh;
+    font: var(--fs-body) / 1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--tile);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Komponentlar ---------- */
+@layer components {
+
+  /* === Sarlavha === */
+  header {
+    padding: clamp(2.5rem, 7vw, 5rem) var(--page-pad) clamp(2rem, 5vw, 3.5rem);
+    background:
+      radial-gradient(60rem 30rem at 85% -20%, oklch(62% 0.14 225 / 0.55), transparent 70%),
+      var(--tile-deep);
+    color: #fff;
+
+    h1 {
+      max-width: 18ch;
+      font-size: var(--fs-h1);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 48ch;
+      margin-block-start: 1rem;
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+      color: oklch(90% 0.03 230);
+      text-wrap: pretty;
+    }
+  }
+
+  /* === Filtr tugmalari === */
+  body > div {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.85rem var(--page-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: color-mix(in oklch, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-block-end: 1px solid var(--line);
+
+    button {
+      flex: none;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+      &:hover {
+        border-color: var(--tile);
+        color: var(--tile);
+      }
+
+      &:active { scale: 0.97; }
+
+      /* Tanlangan holat: aria-pressed="true" yoki class="active" */
+      &[aria-pressed="true"],
+      &.active {
+        background: var(--tile);
+        border-color: var(--tile);
+        color: #fff;
+      }
+    }
+  }
+
+  /* === Kartalar to'ri === */
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: var(--gap);
+    max-width: 78rem;
+    margin-inline: auto;
+    padding: var(--gap) var(--page-pad) 4rem;
+  }
+
+  /* === Karta === */
+  article {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    font-family: Arial, sans-serif;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-}
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: 0 1px 2px oklch(20% 0.05 245 / 0.06);
+    transition: translate 0.25s ease, box-shadow 0.25s ease;
 
+    &:hover {
+      translate: 0 -4px;
+      box-shadow: 0 16px 36px oklch(20% 0.06 245 / 0.14);
+    }
 
-article img {
-    display: block; 
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-}
+    /* Karta ichidagi havola bosilganda ham ko'rinib tursin */
+    &:has(a:focus-visible) {
+      outline: 3px solid var(--tile);
+      outline-offset: 3px;
+    }
 
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--tile-soft);
+      transition: scale 0.5s ease;
+    }
 
-article div {
-    padding: 16px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
+    &:hover img { scale: 1.04; }
 
+    > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.35rem;
+      padding: 1.25rem 1.35rem 1.35rem;
+    }
 
-article span {
-    display: inline-block; 
-    width: fit-content;
-    background-color: #dbeafe;
-    color: #1d4ed8;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 4px 8px;
-    border-radius: 6px;
-}
+    /* Tuman nomi */
+    span {
+      align-self: flex-start;
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--tile-soft);
+      color: var(--tile);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
 
+    /* Narx — sahifaning asosiy urg'usi */
+    h2 {
+      margin-block-start: 0.5rem;
+      font-size: var(--fs-price);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--price);
+      font-variant-numeric: tabular-nums;
+    }
 
-article h2 {
-    margin: 10px 0 6px;
-    font-size: 22px;
-    color: #0f172a;
-}
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
 
+    /* Xona / maydon / qavat */
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block: 0.6rem 0.25rem;
 
-article h3 {
-    margin: 0 0 12px;
-    font-size: 16px;
-    color: #334155;
-}
+      li {
+        padding: 0.25rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+    }
 
+    /* Manzil */
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-block-end: 1rem;
+    }
 
-article ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 12px;
-    display: flex;
-    gap: 12px;
-    font-size: 14px;
-    color: #475569;
-}
+    /* Qo'ng'iroq tugmasi — doim karta pastiga tushadi */
+    a {
+      margin-block-start: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding-inline: 1.25rem;
+      border-radius: 0.75rem;
+      background: var(--tile);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s, scale 0.15s;
 
+      &:hover  { background: var(--tile-deep); }
+      &:active { scale: 0.98; }
+    }
+  }
 
-article p {
-    font-size: 13px;
-    color: #64748b;
-    margin: 0 0 16px;
-}
+  /* === Kichik ekranlar === */
+  @media (max-width: 30rem) {
+    body > div button { padding-inline: 0.9rem; }
 
+    article a { width: 100%; }
+  }
 
-article a {
-    margin-top: auto; 
-    display: block;
-    text-align: center;
-    background-color: #16a34a;
-    color: #ffffff;
-    text-decoration: none;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: background-color 0.2s;
-}
+  /* === Harakatni kamaytirish === */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
 
-article a:hover {
-    background-color: #15803d;
+    article:hover,
+    article:hover img { translate: none; scale: 1; }
+  }
 }
