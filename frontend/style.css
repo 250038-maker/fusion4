@@ -1,4 +1,13 @@
-/* Kartochka konteyneri */
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+
 article {
     width: 320px;
     background-color: #ffffff;
@@ -7,22 +16,30 @@ article {
     overflow: hidden;
     font-family: Arial, sans-serif;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
 }
 
-/* Kvartira rasmi */
+
 article img {
+    display: block; 
     width: 100%;
     height: 200px;
     object-fit: cover;
 }
 
-/* Ichki matnlar qismi */
+
 article div {
     padding: 16px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Tuman nomi (badge) */
+
 article span {
+    display: inline-block; 
+    width: fit-content;
     background-color: #dbeafe;
     color: #1d4ed8;
     font-size: 12px;
@@ -31,21 +48,21 @@ article span {
     border-radius: 6px;
 }
 
-/* Narx */
+
 article h2 {
     margin: 10px 0 6px;
     font-size: 22px;
     color: #0f172a;
 }
 
-/* Sarlavha */
+
 article h3 {
     margin: 0 0 12px;
     font-size: 16px;
     color: #334155;
 }
 
-/* Xonalar va maydon ro'yxati */
+
 article ul {
     list-style: none;
     padding: 0;
@@ -56,15 +73,16 @@ article ul {
     color: #475569;
 }
 
-/* Manzil */
+
 article p {
     font-size: 13px;
     color: #64748b;
     margin: 0 0 16px;
 }
 
-/* Qo'ng'iroq qilish tugmasi */
+
 article a {
+    margin-top: auto; 
     display: block;
     text-align: center;
     background-color: #16a34a;
@@ -73,15 +91,9 @@ article a {
     padding: 10px;
     border-radius: 8px;
     font-weight: bold;
+    transition: background-color 0.2s;
 }
 
 article a:hover {
     background-color: #15803d;
 }
-* article {
-    width: 320px;
-    background-color; #ff0000;
-    border:1px solid #f59e0b
-    border-radius: 12px;
-    overflow:hidden;
-} 
