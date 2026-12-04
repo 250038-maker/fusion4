@@ -8,85 +8,58 @@
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <h1>Ijara Kvartiralar</h1>
-        <p>Toshkent shahridagi eng yaxshi va qulay xonadonlar</p>
+        <p>Toshkent metropoliteni bekatlari yaqinidagi xonadonlar</p>
     </header>
 
-    <div>
-        <button>Barchasi</button>
-        <button>Chilonzor</button>
-        <button>Yunusobod</button>
-        <button>Mirzo Ulug'bek</button>
-    </div>
+    <section class="filters-panel" aria-label="Qidiruv va filtrlar">
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Metro, tuman yoki manzil bo'yicha qidirish..."
+        >
+
+        <select id="metro-select" aria-label="Metro bekatini tanlang">
+            <option value="all">Barcha metro bekatlari</option>
+        </select>
+
+        <select id="rooms-select" aria-label="Xonalar soni">
+            <option value="all">Barcha xonalar</option>
+            <option value="1">1 xonali</option>
+            <option value="2">2 xonali</option>
+            <option value="3">3 xonali</option>
+        </select>
+
+        <button type="button" id="reset-btn">Tozalash</button>
+    </section>
 
     <main>
-        
-        <article>
-            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Kvartira rasmi">
-            <div>
-                <span>Chilonzor tumani</span>
-                <h2>$450 / oyiga</h2>
-                <h3>2 xonali yevro ta'mirli kvartira</h3>
-                <ul>
-                    <li>2 xona</li>
-                    <li>58 m²</li>
-                    <li>4/9 qavat</li>
-                </ul>
-                <p>Chilonzor 5-kvartal, Metroga 5 daqiqa</p>
-                <a href="tel:+9989888671407">Qo'ng'iroq qilish</a>
-            </div>
-        </article>
+        <p id="status-text">Xonadonlar yuklanmoqda...</p>
+        <section id="apartments-list" class="apartments-grid"></section>
 
-        <article>
-            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" alt="Kvartira rasmi">
-            <div>
-                <span>Yunusobod tumani</span>
-                <h2>$560 / oyiga</h2>
-                <h3>3 xonali keng va yorug' xonadon</h3>
-                <ul>
-                    <li>3 xona</li>
-                    <li>82 m²</li>
-                    <li>2/5 qavat</li>
-                </ul>
-                <p>Yunusobod 4-mavze, Mega Planet yaqinida</p>
-                <a href="tel:+9989772631755">Qo'ng'iroq qilish</a>
-            </div>
-        </article>
+        <section class="add-section">
+            <h2>Yangi e'lon qo'shish</h2>
+            <form id="apartment-form">
+                <input type="text" name="title" placeholder="Sarlavha (masalan: 2 xonali kvartira)" required>
 
-        <article>
-            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" alt="Kvartira rasmi">
-            <div>
-                <span>Mirzo Ulug'bek tumani</span>
-                <h2>$380 / oyiga</h2>
-                <h3>1 xonali shinam studiya kvartira</h3>
-                <ul>
-                    <li>1 xona</li>
-                    <li>40 m²</li>
-                    <li>7/12 qavat</li>
-                </ul>
-                <p>Buyuk Ipak Yo'li metrosi oldida</p>
-                <a href="tel:+998957994483">Qo'ng'iroq qilish</a>
-            </div>
-        </article>
+                <select name="metro" id="form-metro-select" required></select>
 
-        <article>
-            <img src="https://frankfurt.apollo.olxcdn.com/v1/files/bl21j5cy5ezl3-UZ/image;s=644x461" alt="Kvartira rasmi">
-            <div>
-                <span>Yunsobod tumani</span>
-                <h2>$499 / oyiga</h2>
-                <h3>2 xonali ta'mirdan chiqqan kvartira</h3>
-                <ul>
-                    <li>2 xona</li>
-                    <li>60 m²</li>
-                    <li>3/9 qavat</li>
-                </ul>
-                <p>Yunusobod 4-mavze, Mega Planet yaqinida</p>
-                <a href="tel:+9989779785607">Qo'ng'iroq qilish</a>
-            </div>
-        </article>
+                <input type="text" name="district" placeholder="Tuman (masalan: Chilonzor)" required>
+                <input type="number" name="price" placeholder="Narxi (\$ / oyiga)" min="50" required>
+                <input type="number" name="rooms" placeholder="Xonalar soni (1-4)" min="1" max="10" required>
+                <input type="number" name="area" placeholder="Maydoni (m²)" min="15" required>
+                <input type="text" name="floor" placeholder="Qavat (masalan: 4/9)" required>
+                <input type="text" name="address" placeholder="Manzil va mo'ljal" required>
+                <input type="text" name="phone" placeholder="Telefon (+998901234567)" required>
+                <input type="url" name="image_url" placeholder="Rasm havolasi (ixtiyoriy)">
 
+                <button type="submit" class="submit-btn">E'lonni joylash</button>
+            </form>
+            <p id="form-message"></p>
+        </section>
     </main>
 
+    <script src="app.js"></script>
 </body>
 </html>
