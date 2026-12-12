@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kirish — Ijara Kvartiralari</title>
+  <meta name="description" content="Hisobingizga kiring.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header"></header>
+
+  <main class="form-page">
+    <div class="form-card">
+      <h1>Tizimga kirish</h1>
+      <p class="subtitle">Hisobingizga kiring</p>
+      <div class="form-error" id="formError"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" placeholder="misol@gmail.com">
+          <div class="error-text" data-for="email"></div>
+        </div>
+        <div class="form-group">
+          <label for="password">Parol</label>
+          <input type="password" id="password" autocomplete="current-password" placeholder="••••••">
+          <div class="error-text" data-for="password"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+      </form>
+
+      <p class="form-footer">Hisobingiz yo'qmi? <a href="register.html" id="registerLink">Ro'yxatdan o'ting</a></p>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

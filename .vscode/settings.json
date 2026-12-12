@@ -1,0 +1,6 @@
+{
+  "files.exclude": { ".vscode": true },
+  "liveServer.settings.port": 5500,
+  "liveServer.settings.ignoreFiles": [".vscode/**", "backend/**", "database/**"],
+  "fiveServer.ignore": ["backend", "database", ".vscode"]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ijara Kvartiralari — Toshkentda kvartira ijarasi</title>
+  <meta name="description" content="Toshkent bo'ylab ijaraga kvartira toping yoki o'z e'loningizni joylang.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="header"></header>
+
+  <main>
+    <!-- Yuqori qism: sarlavha va qidiruv -->
+    <section class="hero">
+      <div class="container">
+        <h1>Ijaraga kvartira toping</h1>
+        <p>Toshkent bo'ylab ijara e'lonlari — tez, qulay va uy egasidan</p>
+        <form class="search-box" id="searchForm">
+          <input type="text" id="searchInput" aria-label="Qidiruv" maxlength="100" placeholder="Manzil yoki kalit so'z...">
+          <select id="districtSelect" aria-label="Tuman">
+            <option value="">Barcha tumanlar</option>
+          </select>
+          <button type="submit" class="btn btn-primary">🔍 Qidirish</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Filtr + natijalar -->
+    <section class="container listing">
+      <button type="button" class="btn btn-outline filters-toggle" id="filtersToggle" aria-controls="filters" aria-expanded="false">⚙️ Filtrlar va saralash</button>
+      <aside class="filters" id="filters">
+        <h2>Filtrlar</h2>
+
+        <div class="filter-group">
+          <span class="filter-label">Narx ($ / oy)</span>
+          <div class="price-inputs">
+            <input type="number" id="minPrice" aria-label="Eng kam narx" placeholder="dan" min="0">
+            <input type="number" id="maxPrice" aria-label="Eng ko'p narx" placeholder="gacha" min="0">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Xonalar soni</span>
+          <div class="rooms-buttons" id="roomsButtons">
+            <button type="button" data-rooms="1">1</button>
+            <button type="button" data-rooms="2">2</button>
+            <button type="button" data-rooms="3">3</button>
+            <button type="button" data-rooms="4">4+</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect">Saralash</label>
+          <select id="sortSelect">
+            <option value="new">Avval yangilari</option>
+            <option value="cheap">Avval arzonlari</option>
+            <option value="expensive">Avval qimmatlari</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-block" id="resetBtn">Tozalash</button>
+      </aside>
+
+      <div>
+        <div class="results-header">
+          <h2 id="resultsCount">E'lonlar</h2>
+        </div>
+        <div class="grid" id="apartmentsGrid">
+          <div class="loading">Yuklanmoqda...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

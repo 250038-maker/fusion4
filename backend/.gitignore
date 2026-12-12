@@ -1,0 +1,7 @@
+node_modules/
+.env
+logs/
+backups/
+uploads/*
+!uploads/.gitkeep
+!uploads/demo/
